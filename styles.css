@@ -31,3 +31,7 @@ footer{border-top-color:#174326;color:#78947e}footer .brand{color:#fff}
 .toast{background:#39ff78;color:#031007;border-radius:2px}
 .cashtag-line{border-color:#245333;background:#061009;border-radius:3px}.chat-status.connected{color:#72e7ca;border-color:#285b50;background:#142b2a}.chat-message{background:#0d1b11;border-color:#1d4b2b;border-radius:2px}.chat-message-head strong{color:#8dffab}
 @media(max-width:760px){.hero h1{font-size:42px}.section-heading h2,.chat-heading h2{font-size:29px}.cta-section h2{font-size:27px}}
+
+/* Saved services and listing share actions */
+.favorites-toggle{white-space:nowrap;min-height:44px}.favorites-toggle.active,.save-btn.is-saved{border-color:#39ff78;color:#9affb6;background:#102d18}.listing-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}.listing-actions .btn{padding:8px 9px;font-size:9px}.service-bottom{gap:10px}.service-bottom .price{white-space:nowrap}
+@media(max-width:760px){.toolbar{grid-template-columns:1fr 1fr}.search-box{grid-column:span 2}.favorites-toggle{grid-column:span 2}.listing-actions{justify-content:flex-start}.listing-actions .btn{flex:1}.service-bottom{align-items:flex-start;flex-direction:column}}
