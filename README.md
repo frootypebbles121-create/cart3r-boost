@@ -28,3 +28,13 @@ Open `index.html` in a browser. No build step is required.
 This is a front-end prototype, not a live multi-user marketplace yet. Requests and drafts are stored only in the visitor's browser using localStorage. There is no shared database, authentication, seller verification, order fulfillment, messaging, escrow, or payment processing. Do not collect passwords or game-account credentials. Any future boosting/coaching service must comply with each game's terms and avoid cheating, account sharing, or unauthorized rank manipulation.
 
 Because the project owner is under 18, a parent or guardian must help with any real business operations, customer data, platform accounts, and payment provider setup.
+
+## Public community chat setup (required before it goes live)
+The public chat interface is included, but it needs a Supabase project to store and broadcast messages across visitors.
+1. Create a free project at https://supabase.com/.
+2. Open the project's **SQL Editor** and run the contents of `supabase-chat-setup.sql`.
+3. In Supabase **Project Settings → API**, copy the Project URL and the public anon/publishable key.
+4. In `app.js`, replace `PASTE_SUPABASE_PROJECT_URL_HERE` and `PASTE_SUPABASE_ANON_KEY_HERE` with those values.
+5. Commit the change to GitHub and wait for Render to redeploy.
+
+Only the public anon/publishable key belongs in the browser; never use a service-role or secret key. This starter chat is public and allows visitors to post without accounts, so it needs active moderation and abuse controls before being opened widely. Do not let users post personal information, passwords, or payment details.
