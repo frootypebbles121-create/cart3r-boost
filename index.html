@@ -48,6 +48,14 @@
     <section class="how-section section-wrap" id="how"><div class="section-heading"><div><div class="eyebrow">SIMPLE BY DESIGN</div><h2>HOW IT <span class="gradient-text">WORKS.</span></h2></div></div><div class="steps"><article><span class="step-no">01</span><div class="step-icon">⌕</div><h3>FIND A SERVICE</h3><p>Choose a game and browse the available coaching or gameplay-help listings.</p></article><article><span class="step-no">02</span><div class="step-icon">↗</div><h3>SEND A REQUEST</h3><p>Review the listing details and submit a request. No payment is collected here.</p></article><article><span class="step-no">03</span><div class="step-icon">✦</div><h3>PLAY & IMPROVE</h3><p>Coordinate safely and keep the experience fair, respectful, and within game rules.</p></article></div></section>
     <section class="cta-section section-wrap"><div><div class="eyebrow">GOT SKILLS TO SHARE?</div><h2>HELP PLAYERS<br><span class="gradient-text">LEVEL UP.</span></h2><p>Have a coaching or legitimate gameplay-help service? Submit a draft listing for review.</p></div><button class="btn btn-primary btn-large" id="sellerOpen">Submit a service <span>↗</span></button></section>
   </main>
+  <section class="chat-section section-wrap" id="community-chat">
+    <div class="chat-heading"><div><div class="eyebrow">CART3R BOOST COMMUNITY</div><h2>PUBLIC <span class="gradient-text">CHAT.</span></h2><p>Meet other players, ask questions, and talk gaming.</p></div><span class="chat-status" id="chatStatus">● Connecting…</span></div>
+    <div class="chat-panel">
+      <div class="chat-messages" id="chatMessages" aria-live="polite"><div class="chat-placeholder">Loading community messages…</div></div>
+      <form class="chat-form" id="chatForm"><input id="chatName" maxlength="20" required placeholder="Your display name" aria-label="Your display name"><input id="chatText" maxlength="500" required placeholder="Write a message…" aria-label="Message"><button class="btn btn-primary" type="submit">Send ↗</button></form>
+      <p class="chat-note">Keep it friendly. Never post passwords, personal details, payment information, or game-account credentials. Messages are public.</p>
+    </div>
+  </section>
   <section class="section-wrap payment-wrap" id="payment-contact">
     <div class="cta-section payment-card">
       <div class="payment-copy"><div class="eyebrow">PAYMENT QUESTIONS?</div><h2>LET'S <span class="gradient-text">TALK.</span></h2>
@@ -60,6 +68,7 @@
   <footer><a class="brand" href="#"><span class="brand-mark">C</span><span>CART3R<span class="brand-accent">BOOST</span></span></a><span>Independent community marketplace concept · Not affiliated with game publishers.</span><a href="#how">How it works ↑</a></footer>
   <div class="modal-backdrop hidden" id="modalBackdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div id="modalContent"></div></section></div>
   <div class="toast" id="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
 </body>
 </html>
