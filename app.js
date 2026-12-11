@@ -26,3 +26,73 @@ $("#clearFilters").addEventListener("click",()=>{$("#searchInput").value="";$("#
 $("#copyCashTag").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("$tylerMarcum18");toast("Cash App $cashtag copied.");}catch(e){toast("Cash App $cashtag: $tylerMarcum18");}});
 $("#ordersOpen").addEventListener("click",showRequests);$("#sellerOpen").addEventListener("click",sellerForm);$("#modalClose").addEventListener("click",closeModal);$("#modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")closeModal()});$("#mobileMenu").addEventListener("click",()=>document.querySelector("#games").scrollIntoView({behavior:"smooth"}));
 renderGames();renderListings();updateCount();
+
+// PUBLIC CHAT — connect a Supabase project to enable shared live messages.
+// Paste your project's Project URL and anon/public key below after setup.
+// Never put a service_role or secret key in website code.
+const CHAT_SUPABASE_URL = "PASTE_SUPABASE_PROJECT_URL_HERE";
+const CHAT_SUPABASE_ANON_KEY = "PASTE_SUPABASE_ANON_KEY_HERE";
+let chatClient = null;
+let chatChannel = null;
+const chatStatus = document.querySelector("#chatStatus");
+const chatMessages = document.querySelector("#chatMessages");
+function setChatStatus(message, connected=false) {
+  if (!chatStatus) return;
+  chatStatus.textContent = (connected ? "● " : "● ") + message;
+  chatStatus.classList.toggle("connected", connected);
+}
+function addChatMessage(message) {
+  const empty = chatMessages.querySelector(".chat-placeholder");
+  if (empty) empty.remove();
+  if (chatMessages.querySelector('[data-message-id="' + message.id + '"]')) return;
+  const item = document.createElement("article");
+  item.className = "chat-message";
+  item.dataset.messageId = message.id;
+  const head = document.createElement("div");
+  head.className = "chat-message-head";
+  const name = document.createElement("strong");
+  name.textContent = message.display_name;
+  const time = document.createElement("time");
+  time.textContent = new Date(message.created_at).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});
+  const body = document.createElement("p");
+  body.textContent = message.message;
+  head.append(name,time); item.append(head,body); chatMessages.append(item);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+async function startPublicChat() {
+  if (!chatMessages || !window.supabase || CHAT_SUPABASE_URL.startsWith("PASTE_") || CHAT_SUPABASE_ANON_KEY.startsWith("PASTE_")) {
+    setChatStatus("Setup required");
+    chatMessages.innerHTML = '<div class="chat-placeholder">The chat room is ready, but the live server still needs its connection details. Admin setup is required before messages can be shared.</div>';
+    return;
+  }
+  try {
+    chatClient = window.supabase.createClient(CHAT_SUPABASE_URL, CHAT_SUPABASE_ANON_KEY);
+    const {data,error} = await chatClient.from("public_chat_messages").select("id,display_name,message,created_at").order("created_at",{ascending:true}).limit(100);
+    if (error) throw error;
+    chatMessages.innerHTML = "";
+    data.forEach(addChatMessage);
+    chatChannel = chatClient.channel("cart3r-public-chat").on("postgres_changes",{event:"INSERT",schema:"public",table:"public_chat_messages"},payload=>addChatMessage(payload.new)).subscribe(status=>{
+      if(status==="SUBSCRIBED") setChatStatus("Live chat connected",true);
+      if(status==="CHANNEL_ERROR" || status==="TIMED_OUT") setChatStatus("Connection issue");
+    });
+  } catch(error) {
+    setChatStatus("Could not connect");
+    chatMessages.innerHTML = '<div class="chat-placeholder">Could not connect to the chat server. Check the Supabase setup and database policies.</div>';
+  }
+}
+document.querySelector("#chatForm")?.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const nameInput=document.querySelector("#chatName");
+  const textInput=document.querySelector("#chatText");
+  const display_name=nameInput.value.trim().replace(/\\s+/g," ").slice(0,20);
+  const message=textInput.value.trim().slice(0,500);
+  if(!display_name || !message) return;
+  if(!chatClient) { toast("Public chat server is not connected yet."); return; }
+  const sendButton=event.currentTarget.querySelector("button");
+  sendButton.disabled=true;
+  const {error}=await chatClient.from("public_chat_messages").insert({display_name,message});
+  sendButton.disabled=false;
+  if(error) { toast("Message could not be sent."); return; }
+  textInput.value="";
+});
+startPublicChat();
