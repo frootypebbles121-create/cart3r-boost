@@ -97,3 +97,7 @@ document.querySelector("#chatForm")?.addEventListener("submit",async event=>{
   textInput.value="";
 });
 startPublicChat();
+
+const dailyChallenges=[["Fortnite","Practice 10 minutes of controlled edits and clean resets."],["Minecraft","Spend 10 minutes improving your aim in a safe practice world."],["Roblox","Learn one new mechanic in a game you enjoy."],["Call of Duty","Play one match focusing on map awareness and objective play."],["Rocket League","Complete 10 minutes of recoveries and aerial-control drills."]];
+function setupDailyChallenge(){const today=new Date();const key="cart3rDaily_"+today.getFullYear()+"-"+(today.getMonth()+1)+"-"+today.getDate();const day=Math.floor(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/86400000);const item=dailyChallenges[((day%dailyChallenges.length)+dailyChallenges.length)%dailyChallenges.length];const text=document.querySelector("#dailyChallengeText");const date=document.querySelector("#dailyChallengeDate");const button=document.querySelector("#dailyComplete");if(!text||!date||!button)return;text.textContent=item[0]+": "+item[1];date.textContent=today.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});if(localStorage.getItem(key)==="yes"){button.textContent="Completed today ✓";button.disabled=true;}button.addEventListener("click",()=>{localStorage.setItem(key,"yes");button.textContent="Completed today ✓";button.disabled=true;toast("Daily challenge completed! Nice work.");});}
+setupDailyChallenge();
