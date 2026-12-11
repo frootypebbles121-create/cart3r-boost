@@ -23,5 +23,6 @@ $("#gameGrid").addEventListener("click",e=>{let b=e.target.closest("[data-game]"
 $("#serviceGrid").addEventListener("click",e=>{let b=e.target.closest("[data-request]");if(b)requestForm(Number(b.dataset.request));});
 ["searchInput","gameFilter","typeFilter","sortFilter"].forEach(id=>$("#"+id).addEventListener(id==="searchInput"?"input":"change",()=>{selectedGame="All";renderGames();renderListings();}));
 $("#clearFilters").addEventListener("click",()=>{$("#searchInput").value="";$("#gameFilter").value="All";$("#typeFilter").value="All";$("#sortFilter").value="featured";selectedGame="All";renderGames();renderListings();});
+$("#copyCashTag").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("$tylerMarcum18");toast("Cash App $cashtag copied.");}catch(e){toast("Cash App $cashtag: $tylerMarcum18");}});
 $("#ordersOpen").addEventListener("click",showRequests);$("#sellerOpen").addEventListener("click",sellerForm);$("#modalClose").addEventListener("click",closeModal);$("#modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")closeModal()});$("#mobileMenu").addEventListener("click",()=>document.querySelector("#games").scrollIntoView({behavior:"smooth"}));
 renderGames();renderListings();updateCount();
